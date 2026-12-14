@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <section id="formSection">
+      <h1>Application / Registration Form</h1>
+      <p class="hint">Fields marked * are required.</p>
+      <div id="formError" class="alert" role="alert" hidden></div>
+
+      <form id="regForm" action="submit.php" method="post" novalidate>
+        <fieldset>
+          <legend>Personal Details</legend>
+          <div class="grid">
+            <label>First Name *<input type="text" name="first_name" maxlength="50"></label>
+            <label>Last Name *<input type="text" name="last_name" maxlength="50"></label>
+            <label>Email *<input type="email" name="email" maxlength="100"></label>
+            <label>Mobile *<input type="tel" name="phone" maxlength="10" inputmode="numeric"></label>
+            <label>Date of Birth *<input type="date" name="dob"></label>
+            <div class="field">Gender *
+              <div class="options">
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Address</legend>
+          <div class="grid">
+            <label class="full">Street Address *<textarea name="address" rows="2" maxlength="250"></textarea></label>
+            <label>City *<input type="text" name="city" maxlength="50"></label>
+            <label>State *<input type="text" name="state" maxlength="50"></label>
+            <label>PIN Code *<input type="text" name="pincode" maxlength="6" inputmode="numeric"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Application Details</legend>
+          <div class="grid">
+            <label>Course / Position *
+              <select name="course">
+                <option value="">-- Select --</option>
+                <option>Web Development</option>
+                <option>Data Science</option>
+                <option>Cloud Computing</option>
+                <option>UI/UX Design</option>
+              </select>
+            </label>
+            <label>Highest Qualification *
+              <select name="qualification">
+                <option value="">-- Select --</option>
+                <option>PUC / 12th</option>
+                <option>Diploma</option>
+                <option>Bachelor's</option>
+                <option>Master's</option>
+              </select>
+            </label>
+            <div class="field full">Skills
+              <div class="options">
+                <label><input type="checkbox" name="skills[]" value="HTML/CSS"> HTML/CSS</label>
+                <label><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</label>
+                <label><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+                <label><input type="checkbox" name="skills[]" value="SQL"> SQL</label>
+              </div>
+            </div>
+            <label class="full">Comments<textarea name="comments" rows="3" maxlength="500"></textarea></label>
+          </div>
+        </fieldset>
+
+        <label class="agree"><input type="checkbox" name="agree" value="1"> I confirm the information is correct. *</label>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn">Submit Application</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultSection" hidden>
+      <div class="alert success">Application submitted successfully.</div>
+      <h2 tabindex="-1">Application Summary</h2>
+      <p class="hint">Reference: <strong id="refNo"></strong> &middot; <span id="submittedAt"></span></p>
+      <table><tbody id="resultBody"></tbody></table>
+      <div class="actions">
+        <button type="button" id="printBtn">Print</button>
+        <button type="button" id="newBtn" class="secondary">New Application</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
